@@ -1,178 +1,75 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BuildQuote</title>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>BuildQuote - XYDOT</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#3B2314;color:#fff}
-header{background:#3B2314;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:1px solid #5a3a20}
-.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px}
-.logo span{width:38px;height:38px;background:#F5B942;color:#3B2314;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:22px}
-.profile{display:flex;align-items:center;gap:8px;background:#5a3a20;padding:6px 10px;border-radius:20px;font-size:13px}
-.profile b{width:28px;height:28px;background:#F5B942;color:#3B2314;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.wrap{max-width:480px;margin:0 auto;padding:16px;padding-bottom:120px}
-.card{background:#fff;color:#222;border-radius:16px;padding:16px;margin:14px 0}
-h2{margin:6px 0} p{color:#666;font-size:14px}
-input,select,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;margin:7px 0;font-size:15px}
-label{font-size:13px;font-weight:700;color:#333}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.type{border:2px solid #eee;border-radius:14px;padding:16px;text-align:center;cursor:pointer;background:#fff;color:#222;font-weight:700}
-.type.active{border-color:#F5B942;background:#FFF6DF}
-.btn{width:100%;padding:16px;border:0;border-radius:12px;background:#F5B942;font-weight:900;font-size:16px;margin-top:10px;cursor:pointer}
-.btn2{background:#fff;color:#222;border:2px solid #eee}
-.tabs{display:flex;gap:8px;overflow:auto;padding:8px 0}
-.tabs button{white-space:nowrap;padding:10px 14px;border-radius:20px;border:0;background:#5a3a20;color:#fff}
-.tabs button.active{background:#F5B942;color:#222}
-.view{width:100%;height:220px;border-radius:14px;background:#e8ddd0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;color:#3B2314;text-align:center;padding:20px}
-.thumb{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
-.thumb div{border-radius:10px;padding:18px 5px;text-align:center;font-weight:800;font-size:12px}
-.day{background:#FFE9A8}.gold{background:#FF9E3D;color:#fff}.night{background:#0F1B2D;color:#fff}
-table{width:100%;border-collapse:collapse;font-size:13px} td,th{padding:10px;border-bottom:1px solid #eee;text-align:left} th{background:#3B2314;color:#fff}
-.bottom{position:fixed;left:0;right:0;bottom:0;background:#3B2314;padding:12px 16px;display:flex;gap:10px;border-top:1px solid #5a3a20}
-.bottom button{flex:1;padding:14px;border-radius:12px;border:0;font-weight:900}
-.b-market{background:#F5B942}.b-home{background:#5a3a20;color:#fff}
-.hidden{display:none} .pill{font-size:12px;background:#e8f5e9;color:#1a7a2e;padding:3px 8px;border-radius:10px}
-</style>
-</head>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#2B1608;color:#fff;font-family:Arial,sans-serif;overflow-x:hidden;width:100%}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:10;background:#2B1608;padding:10px 12px;display:flex;align-items:center;gap:8px;width:100%}
+.logo{width:42px;height:42px;min-width:42px;border-radius:10px;background:#F5B83D;color:#2B1608;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:cover}
+.top h1{font-size:19px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{background:#5A3A1A;padding:6px 10px;border-radius:20px;display:flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap;max-width:38%;overflow:hidden}
+.pill b{background:#F5B83D;color:#000;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;min-width:26px}
+.wrap{padding:14px 12px 110px;width:100%;max-width:480px;margin:0 auto}
+h2{font-size:32px;line-height:1.1}
+.sub{color:#B9A08A;margin:8px 0 14px}
+.tabs{display:flex;gap:8px;width:100%}
+.tabs button{flex:1;padding:12px 6px;border:0;border-radius:20px;font-size:15px;font-weight:700;white-space:nowrap}
+.tabs .off{background:#5A3A1A;color:#fff}
+.tabs .on{background:#F5B83D;color:#000}
+.card{background:#FDF6E9;color:#2B1608;border-radius:18px;padding:14px;margin-top:14px;width:100%}
+.card h3{font-size:22px;line-height:1.15}
+.card p{font-size:15px;line-height:1.4;margin-top:4px}
+.design-box{background:#FDF6E9;border-radius:16px;padding:16px;margin-top:12px;text-align:center}
+.design-box b{font-size:24px;display:block;line-height:1.1}
+.design-box span{font-size:15px;display:block;margin-top:8px;line-height:1.4}
+label{font-size:13px;font-weight:700;display:block;margin:14px 0 6px}
+input,select{width:100%;padding:13px;border:1px solid #E8D9BE;border-radius:12px;font-size:15px;background:#fff}
+.row{display:flex;gap:10px;width:100%}
+.row>div{flex:1;min-width:0}
+.btn{width:100%;padding:15px;border:0;border-radius:14px;font-weight:800;font-size:16px;margin-top:16px}
+.btn-gold{background:#F5B83D}
+.btn-dark{background:#2B1608;color:#fff}
+.mrow{display:flex;align-items:center;gap:6px;padding:11px 0;border-bottom:1px solid #EFE3CC;font-size:13px;width:100%}
+.mrow b{flex:1.2;min-width:0;line-height:1.2}
+.mrow i{flex:0.8;font-style:normal;color:#555}
+.mrow span{flex:0.9;text-align:right;font-weight:800;white-space:nowrap;font-size:13px}
+.total{display:flex;justify-content:space-between;padding:12px 0;font-weight:800}
+.bottom{position:fixed;left:0;right:0;bottom:0;background:#2B1608;padding:10px 12px;display:flex;gap:10px;width:100%}
+.bottom button{flex:1;padding:13px 4px;border:0;border-radius:14px;font-weight:800;font-size:14px;white-space:nowrap}
+.b-off{background:#5A3A1A;color:#fff}
+.b-on{background:#F5B83D}
+.small{font-size:12px;color:#B9A08A;margin-top:6px}
+</style></head>
 <body>
-<header>
-  <div class="logo"><span>B</span> BuildQuote</div>
-  <div class="profile"><b>M</b> Michael</div>
-</header>
+<div class="top"><div class="logo"><img src="logo.png" onerror="this.style.display='none';this.parentNode.innerHTML='B'"></div><h1>BuildQuote</h1><div class="pill"><b>M</b><span>Mi...</span></div></div>
 <div class="wrap">
-
-<!-- STEP 1 -->
-<div id="step1">
-  <h2>Step 1 of 4: Your Details</h2><p>We need this before selection.</p>
-  <div class="card">
-    <label>Full Name</label><input id="name" placeholder="Your full name">
-    <label>Email</label><input id="email" placeholder="you@email.com">
-    <label>WhatsApp Number</label><input id="phone" placeholder="+234 ...">
-    <label>Location / City</label><input id="city" value="Abuja" placeholder="Abuja">
-    <button class="btn" onclick="goStep2()">Continue →</button>
-  </div>
+<h2>Your Design Is<br>Ready</h2><p class="sub">Hostel • Abuja</p>
+<div class="tabs"><button class="off" onclick="show('floor',this)">Floor Plan</button><button class="on" onclick="show('3d',this)">3D Rendering</button></div>
+<div class="card"><h3 id="dTitle">3D Rendering</h3><p id="dText">Building only • No people • Professional Design</p></div>
+<div class="design-box"><b id="dBig">3D<br>Rendering</b><span>Building only • No people<br>Professional Design</span></div>
+<label>Project Type</label><select><option>Hostel</option><option>Bungalow</option><option>Duplex</option><option>Shop</option></select>
+<div class="row"><div><label>Location</label><input value="Abuja"></div><div><label>Rooms</label><input value="10"></div></div>
+<label>Budget (₦)</label><input value="45,000,000">
+<button class="btn btn-gold" onclick="showBOQ()">Generate BOQ →</button>
+<div id="boq" style="display:none">
+<div class="card"><h3>Bill of Quantities</h3><p class="small">Abuja • Updated Today</p>
+<div class="mrow"><b>Iron Rod 8mm</b><i>Length 12m</i><span>₦4,850</span></div>
+<div class="mrow"><b>Sharp Sand</b><i>20-tonne trip</i><span>₦180,000</span></div>
+<div class="mrow"><b>Plaster Sand</b><i>20-tonne trip</i><span>₦150,000</span></div>
+<div class="mrow"><b>Granite 3/4"</b><i>Tonne</i><span>₦34,000</span></div>
+<div class="mrow"><b>Laterite</b><i>Trip</i><span>₦100,000</span></div>
+<div class="mrow"><b>Aluminium Roofing 0.55mm</b><i>Sqm</i><span>₦7,000</span></div>
+<div class="mrow"><b>Stone Coated</b><i>Sqm</i><span>₦10,500</span></div>
+<div class="total"><span>Total Estimate</span><span>₦45,000,000</span></div>
+<button class="btn btn-dark">Download BOQ (PDF)</button>
+</div></div>
+<p class="small">XYDOT INTEGRATED LIMITED • BuildQuote</p>
 </div>
-
-<!-- STEP 2 -->
-<div id="step2" class="hidden">
-  <h2>Step 2 of 4: Select Building Type</h2><p>Choose one.</p>
-  <div class="grid" id="types"></div>
-  <button class="btn" onclick="goStep3()">Continue →</button>
-  <button class="btn btn2" onclick="back(1)">← Back</button>
-</div>
-
-<!-- STEP 3 -->
-<div id="step3" class="hidden">
-  <h2>Step 3 of 4: <span id="selTitle">Building</span> Details</h2><p>Fill necessary inputs. Manual input allowed.</p>
-  <div class="card" id="step3Fields"></div>
-  <button class="btn" onclick="goStep4()">Generate Design →</button>
-  <button class="btn btn2" onclick="back(2)">← Back</button>
-</div>
-
-<!-- STEP 4 -->
-<div id="step4" class="hidden">
-  <h2>Your Design Is Ready</h2><p id="designSub">2 Bedroom Apartment • Abuja</p>
-  <div class="tabs" id="tabs">
-    <button class="active" onclick="setTab(this,'Floor Plan')">Floor Plan</button>
-    <button onclick="setTab(this,'3D Rendering')">3D Rendering</button>
-    <button onclick="setTab(this,'Front View')">Front View</button>
-    <button onclick="setTab(this,'Side View')">Side View</button>
-    <button onclick="setTab(this,'Back View')">Back View</button>
-  </div>
-  <div class="view" id="mainView">🏠 FLOOR PLAN<br><small style="font-weight:400">Professional • Scale 1:100 • Living, Kitchen, Dining, Bed 1, Bed 2, Bath, Balcony</small></div>
-  <div class="thumb">
-    <div class="day" onclick="setView('☀️ DAY TIME VIEW')">☀️<br>Day Time</div>
-    <div class="gold" onclick="setView('🌇 GOLDEN HOUR VIEW')">🌇<br>Golden Hour</div>
-    <div class="night" onclick="setView('🌙 NIGHT VIEW')">🌙<br>Night</div>
-  </div>
-  <div class="card"><b>Your design is ready.</b><p>Next step: Get your Bill of Quantity Estimate.</p>
-  <button class="btn" onclick="showBOQ()">View Bill of Quantity Estimate</button>
-  <button class="btn btn2" onclick="alert('Design downloaded')">Download Design Only</button>
-  <button class="btn btn2" onclick="alert('Regenerating new design...')">Regenerate</button></div>
-</div>
-
-<!-- BOQ -->
-<div id="boq" class="hidden">
-  <h2>Bill of Quantity Estimate</h2><p>Calculated with current Market List prices. <span class="pill">Updated Today</span></p>
-  <div class="card"><table id="boqTable"></table><h3 id="boqTotal"></h3><p style="font-size:12px">Estimate only. Confirm with quantity surveyor.</p>
-  <button class="btn" onclick="showMarket()">View Market List</button></div>
-</div>
-
-<!-- MARKET -->
-<div id="market" class="hidden">
-  <h2>Market List</h2><p>Abuja • Updated Today • Prices change with market</p>
-  <input id="search" placeholder="Search material..." oninput="renderMarket()">
-  <div class="card"><table id="marketTable"></table>
-  <button class="btn" onclick="showBOQ()">Use These Prices For My BOQ</button></div>
-</div>
-
-</div>
-
-<div class="bottom">
-  <button class="b-home" onclick="showHome()">🏠 Home</button>
-  <button class="b-market" onclick="showMarket()">⬇ MARKET LIST</button>
-</div>
-
+<div class="bottom"><button class="b-off">🏠 Home</button><button class="b-on">↓ MARKET</button></div>
 <script>
-const types=["House","Duplex","Apartments","Estate","Hostel","Hotel","School","Hospital","Mall","Fuel Station","Mosque","Church","Warehouse","Stadium","Park","Office"];
-let selected="Apartments";
-const fieldsMap={
-"House":["Plot Size","Location","Bedrooms","Bathrooms","Floors","Style","Parking"],
-"Duplex":["Plot Size","Location","Bedrooms","Bathrooms","Floors","Style","Family Lounge?"],
-"Apartments":["Plot Size","Location","Bedrooms","Floors","Flats per Floor","Style"],
-"Estate":["Land Size","Location","Number of Units","Unit Type","Roads / Infrastructure"],
-"Hostel":["Plot Size","Location","Number of Rooms","Rooms per Floor","Shared / Self-contain"],
-"Hotel":["Plot Size","Location","Number of Rooms","Floors","Facilities","Star Level"],
-"School":["Land Size","Location","Number of Classrooms","Number of Students","Levels"],
-"Hospital":["Land Size","Location","Number of Beds","Wards","Consultation Rooms","Emergency Unit?"],
-"Mall":["Land Size","Location","Number of Shops","Floors","Anchor Shop","Parking"],
-"Fuel Station":["Land Size","Location","Number of Pumps","Tank Capacity","Shop / Car Wash?"],
-"Mosque":["Land Size","Location","Prayer Capacity","Prayer Halls","Imam Quarters?"],
-"Church":["Land Size","Location","Seating Capacity","Halls","Offices"],
-"Warehouse":["Land Size","Location","Storage Area","Height","Loading Bays"],
-"Stadium":["Land Size","Location","Seating Capacity","Field Type","Facilities"],
-"Park":["Land Size","Location","Park Type","Facilities"],
-"Office":["Plot Size","Location","Floors","Number of Offices","Meeting Rooms","Parking"]
-};
-const materials=[
-["Dangote Cement 50kg","Bag",12800,"↑"],["BUA Cement 50kg","Bag",12300,"↑"],
-["9-inch Hollow Block","Piece",950,"↑"],["6-inch Hollow Block","Piece",820,"→"],
-["Iron Rod 12mm","Length 12m",10500,"↑"],["Iron Rod 16mm","Length 12m",18000,"↑"],
-["Iron Rod 10mm","Length 12m",7300,"→"],["Iron Rod 8mm","Length 12m",4850,"↓"],
-["Sharp Sand","20-tonne trip",180000,"↑"],["Plaster Sand","20-tonne trip",150000,"→"],
-["Granite 3/4\"","Tonne",34000,"↑"],["Laterite","Trip",100000,"→"],
-["Aluminium Roofing 0.55mm","Sqm",7000,"↑"],["Stone Coated Roofing","Sqm",10500,"→"],
-["Tiles 60x60","Sqm",12000,"↑"],["POP Cement","Bag",14000,"→"],
-["Gypsum Board 4x8ft","Board",9200,"→"],["Paint Emulsion 20L","Bucket",21500,"↑"],
-["Paint Gloss 20L","Bucket",34000,"→"],["Water Tank 1000L","Tank",105000,"→"],
-["PVC Pipes 4\"","Length",10000,"→"],["Electrical Cable 2.5mm","Coil",45000,"↑"],
-["Door Flush","Piece",47500,"→"],["Door Steel","Piece",130000,"↑"],
-["Aluminium Window","Sqm",60000,"↑"],["Marine Board 3/4\"","Board",38000,"↑"]
-];
-function renderTypes(){document.getElementById('types').innerHTML=types.map(t=>`<div class="type ${t===selected?'active':''}" onclick="selectType('${t}')">${t}</div>`).join('')}
-function selectType(t){selected=t;renderTypes()}
-function goStep2(){if(!document.getElementById('name').value){alert('Enter your name');return} hideAll();document.getElementById('step2').classList.remove('hidden');renderTypes()}
-function goStep3(){hideAll();document.getElementById('step3').classList.remove('hidden');document.getElementById('selTitle').innerText=selected;
-let f=fieldsMap[selected]||["Plot Size","Location","Extra Notes"];
-document.getElementById('step3Fields').innerHTML=f.map(x=>`<label>${x}</label><input placeholder="Enter ${x}">`).join('')+`<label>Extra Notes (Manual Input)</label><textarea rows="4" placeholder="Write anything extra..."></textarea>`}
-function goStep4(){hideAll();document.getElementById('step4').classList.remove('hidden');document.getElementById('designSub').innerText=selected+" • "+(document.getElementById('city').value||"Abuja")}
-function back(n){hideAll();document.getElementById('step'+n).classList.remove('hidden')}
-function hideAll(){['step1','step2','step3','step4','boq','market'].forEach(id=>document.getElementById(id).classList.add('hidden'))}
-function setTab(el,txt){document.querySelectorAll('#tabs button').forEach(b=>b.classList.remove('active'));el.classList.add('active');setView(txt)}
-function setView(t){document.getElementById('mainView').innerHTML=t+"<br><small style='font-weight:400'>Building only • No people • Professional Design</small>"}
-function showBOQ(){hideAll();document.getElementById('boq').classList.remove('hidden');
-let items=[["Cement (Bags)",420,12800],["Blocks (Pieces)",3800,950],["Iron Rod 12mm (Lengths)",120,10500],["Sharp Sand (Trips)",3,180000],["Granite (Tonnes)",25,34000],["Roofing (Sqm)",280,7000],["Tiles (Sqm)",180,12000],["Labour (Estimate)",1,4500000]];
-let total=0,rows=`<tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th></tr>`;
-items.forEach(i=>{let t=i[1]*i[2];total+=t;rows+=`<tr><td>${i[0]}</td><td>${i[1]}</td><td>₦${i[2].toLocaleString()}</td><td>₦${t.toLocaleString()}</td></tr>`});
-document.getElementById('boqTable').innerHTML=rows;document.getElementById('boqTotal').innerText="Total Estimate: ₦"+total.toLocaleString()}
-function renderMarket(){let q=(document.getElementById('search').value||"").toLowerCase();let rows=`<tr><th>Material</th><th>Unit</th><th>Price</th><th>Trend</th></tr>`;
-materials.filter(m=>m[0].toLowerCase().includes(q)).forEach(m=>{rows+=`<tr><td>${m[0]}</td><td>${m[1]}</td><td>₦${m[2].toLocaleString()}</td><td>${m[3]}</td></tr>`});
-document.getElementById('marketTable').innerHTML=rows}
-function showMarket(){hideAll();document.getElementById('market').classList.remove('hidden');renderMarket()}
-function showHome(){hideAll();document.getElementById('step4').classList.remove('hidden')}
-renderTypes();renderMarket();
-</script>
-</body>
-</html>
+function show(t,btn){document.querySelectorAll('.tabs button').forEach(b=>b.className='off');btn.className='on';document.getElementById('dTitle').innerText=t==='floor'?'Floor Plan':'3D Rendering';document.getElementById('dBig').innerHTML=t==='floor'?'Floor<br>Plan':'3D<br>Rendering';}
+function showBOQ(){document.getElementById('boq').style.display='block';window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});}
+</script></body></html>
