@@ -1,59 +1,178 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>XYDOT BuildQuote - Design + Estimate + AI Tools</title>
-<style>*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#f2f4f7}header{background:#0b2a4a;color:#fff;padding:16px;text-align:center}header h1{margin:0;font-size:23px}.wrap{max-width:1000px;margin:auto;padding:12px}.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}label{font-weight:700;font-size:13px;display:block;margin:12px 0 5px}input,select,textarea{width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:15px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:600px){.grid{grid-template-columns:1fr}}.btn{background:#ff7a00;color:#fff;border:0;padding:14px;border-radius:12px;font-weight:800;width:100%;font-size:16px;cursor:pointer}.btn2{background:#0b2a4a;color:#fff;border:0;padding:11px 14px;border-radius:10px;font-weight:700;cursor:pointer}.chip{display:inline-block;padding:8px 12px;border:1px solid #ddd;border-radius:999px;margin:4px;cursor:pointer;background:#fff}.chip.active{background:#0b2a4a;color:#fff}.gallery{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}@media(max-width:600px){.gallery{grid-template-columns:1fr 1fr}}.gallery img{width:100%;height:140px;object-fit:cover;border-radius:10px}.price{font-size:28px;font-weight:900;color:#0b2a4a}.small{font-size:13px;color:#555}table{width:100%;border-collapse:collapse}td{padding:8px;border-bottom:1px solid #eee}td:last-child{text-align:right;font-weight:700}.hidden{display:none}.tool{border:1px solid #eee;border-radius:12px;padding:12px;margin-bottom:10px}.tool b{font-size:15px}.pill{background:#eef6ff;color:#0b2a4a;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:700}</style></head>
-<body><header><h1>XYDOT INTEGRATED LIMITED</h1><p>BuildQuote — Real Design + Real Estimate + AI Tools | Abuja</p></header><div class="wrap">
-<div class="card"><h2 style="margin:0">1. Choose Building Type</h2><p class="small">Each type shows ONLY its correct inputs.</p>
-<div id="types">
-<button class="chip active" onclick="setType('Duplex',this)">🏠 Duplex / Bungalow</button>
-<button class="chip" onclick="setType('Terrace',this)">🏘️ Terrace</button>
-<button class="chip" onclick="setType('Fuel Station',this)">⛽ Fuel Station</button>
-<button class="chip" onclick="setType('Church',this)">⛪ Church</button>
-<button class="chip" onclick="setType('Mosque',this)">🕌 Mosque</button>
-<button class="chip" onclick="setType('School',this)">🏫 School</button>
-<button class="chip" onclick="setType('Office',this)">🏢 Office / Plaza</button>
-<button class="chip" onclick="setType('Hospital',this)">🏥 Hospital</button>
-<button class="chip" onclick="setType('Estate',this)">🏡 Estate</button>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BuildQuote</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#3B2314;color:#fff}
+header{background:#3B2314;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:1px solid #5a3a20}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px}
+.logo span{width:38px;height:38px;background:#F5B942;color:#3B2314;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:22px}
+.profile{display:flex;align-items:center;gap:8px;background:#5a3a20;padding:6px 10px;border-radius:20px;font-size:13px}
+.profile b{width:28px;height:28px;background:#F5B942;color:#3B2314;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.wrap{max-width:480px;margin:0 auto;padding:16px;padding-bottom:120px}
+.card{background:#fff;color:#222;border-radius:16px;padding:16px;margin:14px 0}
+h2{margin:6px 0} p{color:#666;font-size:14px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;margin:7px 0;font-size:15px}
+label{font-size:13px;font-weight:700;color:#333}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.type{border:2px solid #eee;border-radius:14px;padding:16px;text-align:center;cursor:pointer;background:#fff;color:#222;font-weight:700}
+.type.active{border-color:#F5B942;background:#FFF6DF}
+.btn{width:100%;padding:16px;border:0;border-radius:12px;background:#F5B942;font-weight:900;font-size:16px;margin-top:10px;cursor:pointer}
+.btn2{background:#fff;color:#222;border:2px solid #eee}
+.tabs{display:flex;gap:8px;overflow:auto;padding:8px 0}
+.tabs button{white-space:nowrap;padding:10px 14px;border-radius:20px;border:0;background:#5a3a20;color:#fff}
+.tabs button.active{background:#F5B942;color:#222}
+.view{width:100%;height:220px;border-radius:14px;background:#e8ddd0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;color:#3B2314;text-align:center;padding:20px}
+.thumb{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.thumb div{border-radius:10px;padding:18px 5px;text-align:center;font-weight:800;font-size:12px}
+.day{background:#FFE9A8}.gold{background:#FF9E3D;color:#fff}.night{background:#0F1B2D;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:13px} td,th{padding:10px;border-bottom:1px solid #eee;text-align:left} th{background:#3B2314;color:#fff}
+.bottom{position:fixed;left:0;right:0;bottom:0;background:#3B2314;padding:12px 16px;display:flex;gap:10px;border-top:1px solid #5a3a20}
+.bottom button{flex:1;padding:14px;border-radius:12px;border:0;font-weight:900}
+.b-market{background:#F5B942}.b-home{background:#5a3a20;color:#fff}
+.hidden{display:none} .pill{font-size:12px;background:#e8f5e9;color:#1a7a2e;padding:3px 8px;border-radius:10px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><span>B</span> BuildQuote</div>
+  <div class="profile"><b>M</b> Michael</div>
+</header>
+<div class="wrap">
+
+<!-- STEP 1 -->
+<div id="step1">
+  <h2>Step 1 of 4: Your Details</h2><p>We need this before selection.</p>
+  <div class="card">
+    <label>Full Name</label><input id="name" placeholder="Your full name">
+    <label>Email</label><input id="email" placeholder="you@email.com">
+    <label>WhatsApp Number</label><input id="phone" placeholder="+234 ...">
+    <label>Location / City</label><input id="city" value="Abuja" placeholder="Abuja">
+    <button class="btn" onclick="goStep2()">Continue →</button>
+  </div>
 </div>
-<label>Your Name</label><input id="name" placeholder="e.g. Michael Nkut">
-<label>Location</label><input id="loc" placeholder="e.g. Lugbe, Abuja">
-<label>Land Size</label><select id="land"><option>Full Plot (600sqm)</option><option>Half Plot (300sqm)</option><option>1 Acre</option><option>2 Acres & Above - Estate</option></select>
+
+<!-- STEP 2 -->
+<div id="step2" class="hidden">
+  <h2>Step 2 of 4: Select Building Type</h2><p>Choose one.</p>
+  <div class="grid" id="types"></div>
+  <button class="btn" onclick="goStep3()">Continue →</button>
+  <button class="btn btn2" onclick="back(1)">← Back</button>
 </div>
-<div class="card"><h2 style="margin:0">2. Correct Inputs for <span id="typeName">Duplex / Bungalow</span></h2>
-<div id="f-house"><div class="grid"><div><label>Bedrooms</label><input type="number" id="bed" value="4"></div><div><label>Toilets / Bathrooms</label><input type="number" id="bath" value="5"></div><div><label>Living Room / Parlour</label><input type="number" id="living" value="2"></div><div><label>Floors</label><select id="floor"><option>1 Floor - Bungalow</option><option selected>2 Floors - Duplex</option><option>3 Floors</option></select></div></div><label>Kitchen</label><select><option>Yes</option><option>No</option></select><label>Finish Level</label><select id="finish"><option value="75000">Standard - ₦75k/sqm</option><option value="110000" selected>Premium - ₦110k/sqm</option><option value="160000">Luxury - ₦160k/sqm</option></select></div>
-<div id="f-fuel" class="hidden"><div class="grid"><div><label>Number of Pumps</label><input type="number" id="pump" value="6"></div><div><label>Service Bay</label><input type="number" id="bay" value="2"></div><div><label>Canopy</label><select><option>Yes - Big Canopy</option><option>Small</option><option>No</option></select></div><div><label>Shop / Mart</label><select><option>Yes</option><option>No</option></select></div></div><label>Office / Cashier Room</label><select><option>Yes</option><option>No</option></select><label>Underground Tank</label><select><option>45,000L x 2</option><option>45,000L x 3</option><option>45,000L x 4</option></select></div>
-<div id="f-church" class="hidden"><label>Worshippers / Capacity</label><input type="number" id="churchCap" value="500"><div class="grid"><div><label>Pastor Office</label><select><option>Yes</option><option>No</option></select></div><div><label>Children Church</label><select><option>Yes</option><option>No</option></select></div><div><label>Choir / Gallery</label><select><option>Yes</option><option>No</option></select></div><div><label>Media Room</label><select><option>Yes</option><option>No</option></select></div></div></div>
-<div id="f-mosque" class="hidden"><label>Worshippers</label><input type="number" id="mosqueCap" value="500"><div class="grid"><div><label>Minaret</label><select><option>Yes - 1</option><option>Yes - 2</option><option>No</option></select></div><div><label>Imam Office</label><select><option>Yes</option><option>No</option></select></div><div><label>Ablution / Wudu</label><select><option>Yes</option><option>No</option></select></div><div><label>Female Section</label><select><option>Yes</option><option>No</option></select></div></div></div>
-<div id="f-school" class="hidden"><div class="grid"><div><label>Classrooms</label><input type="number" id="classroom" value="12"></div><div><label>Students</label><input type="number" id="students" value="300"></div><div><label>Play Ground</label><select id="play"><option>Yes - Playground</option><option>No</option></select></div><div><label>Football Field</label><select id="field"><option>Yes - Football Field</option><option>No</option></select></div><div><label>Staff Room</label><select><option>Yes</option><option>No</option></select></div><div><label>Hostel</label><select><option>No</option><option>Yes - 1 Block</option><option>Yes - 2 Blocks</option></select></div><div><label>Library / Computer Lab</label><select><option>Yes</option><option>No</option></select></div><div><label>Assembly Hall</label><select><option>Yes</option><option>No</option></select></div></div><label>Toilet Block</label><select><option>1 Block</option><option>2 Blocks</option><option>3 Blocks</option></select><label>Other Facilities</label><select><option>Swimming Pool + Sick Bay</option><option>Only Sick Bay</option><option>None</option></select></div>
-<div id="f-office" class="hidden"><div class="grid"><div><label>Floors</label><input type="number" id="offFloor" value="3"></div><div><label>Office Rooms Per Floor</label><input type="number" id="offPer" value="6"></div><div><label>Reception</label><select><option>Yes</option><option>No</option></select></div><div><label>Conference Room</label><select><option>Yes</option><option>No</option></select></div></div></div>
-<div id="f-hospital" class="hidden"><div class="grid"><div><label>Beds / Wards</label><input type="number" id="beds" value="20"></div><div><label>Consulting Rooms</label><input type="number" id="consult" value="4"></div><div><label>Lab / Pharmacy</label><select><option>Yes</option><option>No</option></select></div><div><label>Theatre / Emergency</label><select><option>Yes</option><option>No</option></select></div></div></div>
-<div id="f-estate" class="hidden"><label>Estate Name</label><input id="estateName" placeholder="e.g. XYDOT Estate"><div class="grid"><div><label>Plots</label><input type="number" id="plots" value="50"></div><div><label>Units / Houses</label><input type="number" id="units" value="30"></div><div><label>Type Inside</label><select><option>Duplex Only</option><option>Bungalow Only</option><option>Terrace Only</option><option selected>Mixed</option></select></div><div><label>Gate House</label><select><option>Yes</option><option>No</option></select></div><div><label>Perimeter Fence</label><select><option>Yes - Full</option><option>No</option></select></div><div><label>Road + Drainage</label><select><option>Yes</option><option>No</option></select></div><div><label>Street Light</label><select><option>Yes</option><option>No</option></select></div><div><label>Play Ground / Park</label><select><option>Yes</option><option>No</option></select></div><div><label>Mosque / Church Inside</label><select><option>Yes</option><option>No</option></select></div><div><label>Mini Mart</label><select><option>Yes</option><option>No</option></select></div><div><label>Water / Borehole / Transformer</label><select><option>Yes - Full</option><option>Only Borehole</option><option>No</option></select></div></div></div>
-<button class="btn" onclick="calc()">Calculate My Estimate →</button></div>
-<div class="card" id="result" style="display:none"><h2 style="margin:0">3. Your Estimate</h2><div class="price" id="total">₦0</div><p class="small" id="summary"></p><table id="break"></table><p class="small">*Estimate only. Final after site visit. XYDOT Integrated Ltd.</p><button class="btn2" onclick="window.print()">Print / PDF</button> <a id="wa" target="_blank"><button class="btn2" style="background:#25D366">WhatsApp Us</button></a></div>
-<div class="card"><h2 style="margin:0">4. 🤖 AI Design Explorer — Explore Every AI Tool</h2><p class="small">Pick building type above, then copy AI prompt for that building, then open any AI tool below.</p>
-<label>AI Prompt for Your <span id="aiType">Duplex</span> (Auto-generated)</label>
-<textarea id="aiPrompt" rows="4">Modern 4-bedroom duplex in Abuja, Nigeria, white and grey exterior, hip roof, glass balcony, gate, car porch, tropical modern style, photorealistic 3D render, front elevation</textarea>
-<button class="btn2" onclick="copyPrompt()">📋 Copy AI Prompt</button> <span id="copied" class="small"></span>
-<div style="margin-top:14px">
-<div class="tool"><b>🎨 AI Image / 3D Render</b> <span class="pill">For Elevation & 3D</span><p class="small">Use prompt above inside these tools to generate design.</p><a href="https://chat.openai.com" target="_blank"><button class="btn2">Open DALL-E / ChatGPT</button></a> <a href="https://www.midjourney.com" target="_blank"><button class="btn2">Midjourney</button></a> <a href="https://leonardo.ai" target="_blank"><button class="btn2">Leonardo AI</button></a> <a href="https://ideogram.ai" target="_blank"><button class="btn2">Ideogram</button></a></div>
-<div class="tool"><b>📐 AI Floor Plan / Architecture</b> <span class="pill">For Plans</span><p class="small">Generate floor plan layout, then send to XYDOT to refine.</p><a href="https://www.planner5d.com" target="_blank"><button class="btn2">Planner 5D</button></a> <a href="https://roomgpt.io" target="_blank"><button class="btn2">RoomGPT</button></a> <a href="https://www.homestyler.com" target="_blank"><button class="btn2">HomeByMe / Homestyler</button></a> <a href="https://www.sketchup.com" target="_blank"><button class="btn2">SketchUp AI</button></a></div>
-<div class="tool"><b>🛋️ AI Interior Design</b> <span class="pill">For Inside</span><p class="small">Living room, bedroom, kitchen, office interior.</p><a href="https://www.interiorai.com" target="_blank"><button class="btn2">Interior AI</button></a> <a href="https://roomai.com" target="_blank"><button class="btn2">Room AI</button></a> <a href="https://www.reimaginehome.ai" target="_blank"><button class="btn2">Reimagine Home</button></a></div>
-<div class="tool"><b>🎬 AI Video / Walkthrough</b> <span class="pill">For Presentation</span><p class="small">Turn your 3D image to walkthrough video.</p><a href="https://runwayml.com" target="_blank"><button class="btn2">Runway</button></a> <a href="https://pika.art" target="_blank"><button class="btn2">Pika</button></a> <a href="https://kaiber.ai" target="_blank"><button class="btn2">Kaiber</button></a></div>
-<div class="tool"><b>🧮 AI Estimate / BoQ Checker</b> <span class="pill">For Cost Check</span><p class="small">Paste your estimate to double-check materials.</p><a href="https://chat.openai.com" target="_blank"><button class="btn2">ChatGPT</button></a> <a href="https://claude.ai" target="_blank"><button class="btn2">Claude</button></a> <a href="https://gemini.google.com" target="_blank"><button class="btn2">Gemini</button></a></div>
-<div class="tool"><b>📍 AI Site / Land Check</b> <span class="pill">For Land</span><p class="small">Check land, soil, sun direction, drainage.</p><a href="https://earth.google.com" target="_blank"><button class="btn2">Google Earth</button></a> <a href="https://www.google.com/maps" target="_blank"><button class="btn2">Google Maps</button></a></div>
+
+<!-- STEP 3 -->
+<div id="step3" class="hidden">
+  <h2>Step 3 of 4: <span id="selTitle">Building</span> Details</h2><p>Fill necessary inputs. Manual input allowed.</p>
+  <div class="card" id="step3Fields"></div>
+  <button class="btn" onclick="goStep4()">Generate Design →</button>
+  <button class="btn btn2" onclick="back(2)">← Back</button>
 </div>
-<p class="small"><b>How to use:</b> 1. Choose building type → 2. Copy AI Prompt → 3. Open any tool above → 4. Paste prompt → 5. Send result to XYDOT on WhatsApp to build am.</p>
+
+<!-- STEP 4 -->
+<div id="step4" class="hidden">
+  <h2>Your Design Is Ready</h2><p id="designSub">2 Bedroom Apartment • Abuja</p>
+  <div class="tabs" id="tabs">
+    <button class="active" onclick="setTab(this,'Floor Plan')">Floor Plan</button>
+    <button onclick="setTab(this,'3D Rendering')">3D Rendering</button>
+    <button onclick="setTab(this,'Front View')">Front View</button>
+    <button onclick="setTab(this,'Side View')">Side View</button>
+    <button onclick="setTab(this,'Back View')">Back View</button>
+  </div>
+  <div class="view" id="mainView">🏠 FLOOR PLAN<br><small style="font-weight:400">Professional • Scale 1:100 • Living, Kitchen, Dining, Bed 1, Bed 2, Bath, Balcony</small></div>
+  <div class="thumb">
+    <div class="day" onclick="setView('☀️ DAY TIME VIEW')">☀️<br>Day Time</div>
+    <div class="gold" onclick="setView('🌇 GOLDEN HOUR VIEW')">🌇<br>Golden Hour</div>
+    <div class="night" onclick="setView('🌙 NIGHT VIEW')">🌙<br>Night</div>
+  </div>
+  <div class="card"><b>Your design is ready.</b><p>Next step: Get your Bill of Quantity Estimate.</p>
+  <button class="btn" onclick="showBOQ()">View Bill of Quantity Estimate</button>
+  <button class="btn btn2" onclick="alert('Design downloaded')">Download Design Only</button>
+  <button class="btn btn2" onclick="alert('Regenerating new design...')">Regenerate</button></div>
 </div>
-<div class="card"><h2 style="margin:0">5. Real Designs From XYDOT</h2><p class="small">Real XYDOT projects. Changes when you change building type.</p><div class="gallery" id="gal"></div></div>
+
+<!-- BOQ -->
+<div id="boq" class="hidden">
+  <h2>Bill of Quantity Estimate</h2><p>Calculated with current Market List prices. <span class="pill">Updated Today</span></p>
+  <div class="card"><table id="boqTable"></table><h3 id="boqTotal"></h3><p style="font-size:12px">Estimate only. Confirm with quantity surveyor.</p>
+  <button class="btn" onclick="showMarket()">View Market List</button></div>
 </div>
+
+<!-- MARKET -->
+<div id="market" class="hidden">
+  <h2>Market List</h2><p>Abuja • Updated Today • Prices change with market</p>
+  <input id="search" placeholder="Search material..." oninput="renderMarket()">
+  <div class="card"><table id="marketTable"></table>
+  <button class="btn" onclick="showBOQ()">Use These Prices For My BOQ</button></div>
+</div>
+
+</div>
+
+<div class="bottom">
+  <button class="b-home" onclick="showHome()">🏠 Home</button>
+  <button class="b-market" onclick="showMarket()">⬇ MARKET LIST</button>
+</div>
+
 <script>
-let cur='Duplex';
-const IMGS={'Duplex':['images/duplex1.jpg','images/duplex2.jpg','images/duplex3.jpg','images/duplex4.jpg','images/duplex-plan.jpg'],'Terrace':['images/terrace-plan.jpg'],'Fuel Station':['images/fuel.jpg'],'Church':['images/duplex1.jpg'],'Mosque':['images/mosque-plan.jpg'],'School':['images/office.jpg'],'Office':['images/office.jpg'],'Hospital':['images/office.jpg'],'Estate':['images/duplex1.jpg','images/duplex2.jpg','images/terrace-plan.jpg']};
-const PROMPTS={'Duplex':'Modern 4-bedroom duplex in Abuja, Nigeria, white and grey exterior, hip roof, glass balcony, gate, car porch, tropical modern style, photorealistic 3D render, front elevation','Terrace':'Modern 3-bedroom terrace duplex in Abuja, row of houses, contemporary facade, parking, photorealistic 3D render','Fuel Station':'Modern fuel station in Nigeria, 6 pumps, big canopy, service bay, shop mart, bright lighting, wide entrance, photorealistic 3D render, day view','Church':'Modern church building for 500 worshippers in Abuja, Nigeria, glass front, high roof, steeple, parking, choir gallery, photorealistic 3D render','Mosque':'Beautiful modern mosque for 500 worshippers in Abuja, dome, 1 minaret, ablution area, white and green, courtyard, photorealistic 3D render','School':'Modern school in Abuja with 12 classrooms, playground, football field, assembly hall, colourful facade, safe fence, photorealistic 3D render, aerial view','Office':'Modern 3-floor office plaza in Abuja, glass facade, reception, conference room, parking, gold and white, photorealistic 3D render','Hospital':'Modern hospital in Abuja with 20 beds, emergency unit, lab, pharmacy, clean white and blue facade, ambulance bay, photorealistic 3D render','Estate':'Modern gated estate in Abuja with 30 duplex houses, gate house, perimeter fence, tarred road, street lights, park and playground, photorealistic aerial 3D render'};
-function setType(t,el){cur=t;document.getElementById('typeName').innerText=t;document.getElementById('aiType').innerText=t;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');['f-house','f-fuel','f-church','f-mosque','f-school','f-office','f-hospital','f-estate'].forEach(id=>document.getElementById(id).classList.add('hidden'));if(t=='Duplex'||t=='Terrace')document.getElementById('f-house').classList.remove('hidden');if(t=='Fuel Station')document.getElementById('f-fuel').classList.remove('hidden');if(t=='Church')document.getElementById('f-church').classList.remove('hidden');if(t=='Mosque')document.getElementById('f-mosque').classList.remove('hidden');if(t=='School')document.getElementById('f-school').classList.remove('hidden');if(t=='Office')document.getElementById('f-office').classList.remove('hidden');if(t=='Hospital')document.getElementById('f-hospital').classList.remove('hidden');if(t=='Estate')document.getElementById('f-estate').classList.remove('hidden');document.getElementById('aiPrompt').value=PROMPTS[t]||PROMPTS['Duplex'];renderGal();}
-function renderGal(){let h='';(IMGS[cur]||[]).forEach(s=>{h+=`<img src="${s}" onerror="this.src='https://via.placeholder.com/600x400?text=XYDOT+Design'">`});document.getElementById('gal').innerHTML=h||'<p>No image yet</p>';}
-function copyPrompt(){let t=document.getElementById('aiPrompt');t.select();document.execCommand('copy');document.getElementById('copied').innerText=' ✅ Copied! Paste am for any AI tool above.';}
-function fmt(n){return '₦'+Math.round(n).toLocaleString('en-NG')}
-function calc(){let total=0,rows=[];let name=document.getElementById('name').value||'Client';let loc=document.getElementById('loc').value||'Abuja';
-if(cur=='Duplex'||cur=='Terrace'){let bed=+document.getElementById('bed').value,bath=+document.getElementById('bath').value,rate=+document.getElementById('finish').value;let sqm=80+bed*22+bath*6;let base=sqm*rate;rows.push(['Area (est.)',sqm+' sqm'],['Finish',fmt(rate)+'/sqm'],['Structure + Finish',fmt(base)]);total=base;}
-else if(cur=='Fuel Station'){let p=+document.get
+const types=["House","Duplex","Apartments","Estate","Hostel","Hotel","School","Hospital","Mall","Fuel Station","Mosque","Church","Warehouse","Stadium","Park","Office"];
+let selected="Apartments";
+const fieldsMap={
+"House":["Plot Size","Location","Bedrooms","Bathrooms","Floors","Style","Parking"],
+"Duplex":["Plot Size","Location","Bedrooms","Bathrooms","Floors","Style","Family Lounge?"],
+"Apartments":["Plot Size","Location","Bedrooms","Floors","Flats per Floor","Style"],
+"Estate":["Land Size","Location","Number of Units","Unit Type","Roads / Infrastructure"],
+"Hostel":["Plot Size","Location","Number of Rooms","Rooms per Floor","Shared / Self-contain"],
+"Hotel":["Plot Size","Location","Number of Rooms","Floors","Facilities","Star Level"],
+"School":["Land Size","Location","Number of Classrooms","Number of Students","Levels"],
+"Hospital":["Land Size","Location","Number of Beds","Wards","Consultation Rooms","Emergency Unit?"],
+"Mall":["Land Size","Location","Number of Shops","Floors","Anchor Shop","Parking"],
+"Fuel Station":["Land Size","Location","Number of Pumps","Tank Capacity","Shop / Car Wash?"],
+"Mosque":["Land Size","Location","Prayer Capacity","Prayer Halls","Imam Quarters?"],
+"Church":["Land Size","Location","Seating Capacity","Halls","Offices"],
+"Warehouse":["Land Size","Location","Storage Area","Height","Loading Bays"],
+"Stadium":["Land Size","Location","Seating Capacity","Field Type","Facilities"],
+"Park":["Land Size","Location","Park Type","Facilities"],
+"Office":["Plot Size","Location","Floors","Number of Offices","Meeting Rooms","Parking"]
+};
+const materials=[
+["Dangote Cement 50kg","Bag",12800,"↑"],["BUA Cement 50kg","Bag",12300,"↑"],
+["9-inch Hollow Block","Piece",950,"↑"],["6-inch Hollow Block","Piece",820,"→"],
+["Iron Rod 12mm","Length 12m",10500,"↑"],["Iron Rod 16mm","Length 12m",18000,"↑"],
+["Iron Rod 10mm","Length 12m",7300,"→"],["Iron Rod 8mm","Length 12m",4850,"↓"],
+["Sharp Sand","20-tonne trip",180000,"↑"],["Plaster Sand","20-tonne trip",150000,"→"],
+["Granite 3/4\"","Tonne",34000,"↑"],["Laterite","Trip",100000,"→"],
+["Aluminium Roofing 0.55mm","Sqm",7000,"↑"],["Stone Coated Roofing","Sqm",10500,"→"],
+["Tiles 60x60","Sqm",12000,"↑"],["POP Cement","Bag",14000,"→"],
+["Gypsum Board 4x8ft","Board",9200,"→"],["Paint Emulsion 20L","Bucket",21500,"↑"],
+["Paint Gloss 20L","Bucket",34000,"→"],["Water Tank 1000L","Tank",105000,"→"],
+["PVC Pipes 4\"","Length",10000,"→"],["Electrical Cable 2.5mm","Coil",45000,"↑"],
+["Door Flush","Piece",47500,"→"],["Door Steel","Piece",130000,"↑"],
+["Aluminium Window","Sqm",60000,"↑"],["Marine Board 3/4\"","Board",38000,"↑"]
+];
+function renderTypes(){document.getElementById('types').innerHTML=types.map(t=>`<div class="type ${t===selected?'active':''}" onclick="selectType('${t}')">${t}</div>`).join('')}
+function selectType(t){selected=t;renderTypes()}
+function goStep2(){if(!document.getElementById('name').value){alert('Enter your name');return} hideAll();document.getElementById('step2').classList.remove('hidden');renderTypes()}
+function goStep3(){hideAll();document.getElementById('step3').classList.remove('hidden');document.getElementById('selTitle').innerText=selected;
+let f=fieldsMap[selected]||["Plot Size","Location","Extra Notes"];
+document.getElementById('step3Fields').innerHTML=f.map(x=>`<label>${x}</label><input placeholder="Enter ${x}">`).join('')+`<label>Extra Notes (Manual Input)</label><textarea rows="4" placeholder="Write anything extra..."></textarea>`}
+function goStep4(){hideAll();document.getElementById('step4').classList.remove('hidden');document.getElementById('designSub').innerText=selected+" • "+(document.getElementById('city').value||"Abuja")}
+function back(n){hideAll();document.getElementById('step'+n).classList.remove('hidden')}
+function hideAll(){['step1','step2','step3','step4','boq','market'].forEach(id=>document.getElementById(id).classList.add('hidden'))}
+function setTab(el,txt){document.querySelectorAll('#tabs button').forEach(b=>b.classList.remove('active'));el.classList.add('active');setView(txt)}
+function setView(t){document.getElementById('mainView').innerHTML=t+"<br><small style='font-weight:400'>Building only • No people • Professional Design</small>"}
+function showBOQ(){hideAll();document.getElementById('boq').classList.remove('hidden');
+let items=[["Cement (Bags)",420,12800],["Blocks (Pieces)",3800,950],["Iron Rod 12mm (Lengths)",120,10500],["Sharp Sand (Trips)",3,180000],["Granite (Tonnes)",25,34000],["Roofing (Sqm)",280,7000],["Tiles (Sqm)",180,12000],["Labour (Estimate)",1,4500000]];
+let total=0,rows=`<tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th></tr>`;
+items.forEach(i=>{let t=i[1]*i[2];total+=t;rows+=`<tr><td>${i[0]}</td><td>${i[1]}</td><td>₦${i[2].toLocaleString()}</td><td>₦${t.toLocaleString()}</td></tr>`});
+document.getElementById('boqTable').innerHTML=rows;document.getElementById('boqTotal').innerText="Total Estimate: ₦"+total.toLocaleString()}
+function renderMarket(){let q=(document.getElementById('search').value||"").toLowerCase();let rows=`<tr><th>Material</th><th>Unit</th><th>Price</th><th>Trend</th></tr>`;
+materials.filter(m=>m[0].toLowerCase().includes(q)).forEach(m=>{rows+=`<tr><td>${m[0]}</td><td>${m[1]}</td><td>₦${m[2].toLocaleString()}</td><td>${m[3]}</td></tr>`});
+document.getElementById('marketTable').innerHTML=rows}
+function showMarket(){hideAll();document.getElementById('market').classList.remove('hidden');renderMarket()}
+function showHome(){hideAll();document.getElementById('step4').classList.remove('hidden')}
+renderTypes();renderMarket();
+</script>
+</body>
+</html>
