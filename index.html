@@ -1,75 +1,223 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>BuildQuote - XYDOT</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BuildQuote - Global Architectural Engine</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#2B1608;color:#fff;font-family:Arial,sans-serif;overflow-x:hidden;width:100%}
-a{color:inherit}
-.top{position:sticky;top:0;z-index:10;background:#2B1608;padding:10px 12px;display:flex;align-items:center;gap:8px;width:100%}
-.logo{width:42px;height:42px;min-width:42px;border-radius:10px;background:#F5B83D;color:#2B1608;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;overflow:hidden}
-.logo img{width:100%;height:100%;object-fit:cover}
-.top h1{font-size:19px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pill{background:#5A3A1A;padding:6px 10px;border-radius:20px;display:flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap;max-width:38%;overflow:hidden}
-.pill b{background:#F5B83D;color:#000;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;min-width:26px}
-.wrap{padding:14px 12px 110px;width:100%;max-width:480px;margin:0 auto}
-h2{font-size:32px;line-height:1.1}
-.sub{color:#B9A08A;margin:8px 0 14px}
-.tabs{display:flex;gap:8px;width:100%}
-.tabs button{flex:1;padding:12px 6px;border:0;border-radius:20px;font-size:15px;font-weight:700;white-space:nowrap}
-.tabs .off{background:#5A3A1A;color:#fff}
-.tabs .on{background:#F5B83D;color:#000}
-.card{background:#FDF6E9;color:#2B1608;border-radius:18px;padding:14px;margin-top:14px;width:100%}
-.card h3{font-size:22px;line-height:1.15}
-.card p{font-size:15px;line-height:1.4;margin-top:4px}
-.design-box{background:#FDF6E9;border-radius:16px;padding:16px;margin-top:12px;text-align:center}
-.design-box b{font-size:24px;display:block;line-height:1.1}
-.design-box span{font-size:15px;display:block;margin-top:8px;line-height:1.4}
-label{font-size:13px;font-weight:700;display:block;margin:14px 0 6px}
-input,select{width:100%;padding:13px;border:1px solid #E8D9BE;border-radius:12px;font-size:15px;background:#fff}
-.row{display:flex;gap:10px;width:100%}
-.row>div{flex:1;min-width:0}
-.btn{width:100%;padding:15px;border:0;border-radius:14px;font-weight:800;font-size:16px;margin-top:16px}
-.btn-gold{background:#F5B83D}
-.btn-dark{background:#2B1608;color:#fff}
-.mrow{display:flex;align-items:center;gap:6px;padding:11px 0;border-bottom:1px solid #EFE3CC;font-size:13px;width:100%}
-.mrow b{flex:1.2;min-width:0;line-height:1.2}
-.mrow i{flex:0.8;font-style:normal;color:#555}
-.mrow span{flex:0.9;text-align:right;font-weight:800;white-space:nowrap;font-size:13px}
-.total{display:flex;justify-content:space-between;padding:12px 0;font-weight:800}
-.bottom{position:fixed;left:0;right:0;bottom:0;background:#2B1608;padding:10px 12px;display:flex;gap:10px;width:100%}
-.bottom button{flex:1;padding:13px 4px;border:0;border-radius:14px;font-weight:800;font-size:14px;white-space:nowrap}
-.b-off{background:#5A3A1A;color:#fff}
-.b-on{background:#F5B83D}
-.small{font-size:12px;color:#B9A08A;margin-top:6px}
-</style></head>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#1a0f08;color:#fff}
+header{background:#2b170c;padding:14px;text-align:center;border-bottom:3px solid #d4a017;position:sticky;top:0;z-index:10}
+.logo{font-size:34px;font-weight:900;color:#d4a017}
+.logo span{color:#fff}
+.sub{letter-spacing:2px;font-size:11px;color:#f5d67b}
+.curr{margin-top:8px}
+.curr button{background:#3d2110;color:#fff;border:1px solid #d4a017;padding:6px 14px;border-radius:20px;cursor:pointer}
+.curr button.active{background:#d4a017;color:#000;font-weight:bold}
+.page{display:none;padding:18px 18px 90px;max-width:520px;margin:auto}
+.page.active{display:block}
+h2{color:#f5d67b}
+.card{background:#2e1a0e;border:1px solid #6b4423;border-radius:16px;padding:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{background:#2e1a0e;border:2px solid #6b4423;border-radius:16px;padding:18px;text-align:center;cursor:pointer}
+.opt.sel{border-color:#d4a017;background:#4a2c12}
+.icon{font-size:38px}
+input,select{width:100%;padding:14px;margin:8px 0 14px;border-radius:10px;border:1px solid #d4a017;background:#fff;color:#000;font-size:16px}
+.btn{width:100%;padding:16px;border:0;border-radius:12px;background:linear-gradient(#f5d67b,#d4a017);font-weight:900;font-size:17px;cursor:pointer;margin:8px 0}
+.btn2{background:#25D366;color:#fff}
+.row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #6b4423}
+.total{font-size:24px;color:#f5d67b;font-weight:900}
+nav{position:fixed;bottom:0;left:0;right:0;background:#2b170c;border-top:2px solid #d4a017;display:flex;justify-content:space-around;padding:10px;z-index:10}
+nav button{background:none;border:0;color:#fff;font-size:13px;cursor:pointer}
+nav button.active{color:#f5d67b;font-weight:bold}
+footer{text-align:center;color:#f5d67b;letter-spacing:2px;padding:20px;font-size:12px}
+label{color:#f5d67b;font-weight:bold}
+</style>
+</head>
 <body>
-<div class="top"><div class="logo"><img src="logo.png" onerror="this.style.display='none';this.parentNode.innerHTML='B'"></div><h1>BuildQuote</h1><div class="pill"><b>M</b><span>Mi...</span></div></div>
-<div class="wrap">
-<h2>Your Design Is<br>Ready</h2><p class="sub">Hostel • Abuja</p>
-<div class="tabs"><button class="off" onclick="show('floor',this)">Floor Plan</button><button class="on" onclick="show('3d',this)">3D Rendering</button></div>
-<div class="card"><h3 id="dTitle">3D Rendering</h3><p id="dText">Building only • No people • Professional Design</p></div>
-<div class="design-box"><b id="dBig">3D<br>Rendering</b><span>Building only • No people<br>Professional Design</span></div>
-<label>Project Type</label><select><option>Hostel</option><option>Bungalow</option><option>Duplex</option><option>Shop</option></select>
-<div class="row"><div><label>Location</label><input value="Abuja"></div><div><label>Rooms</label><input value="10"></div></div>
-<label>Budget (₦)</label><input value="45,000,000">
-<button class="btn btn-gold" onclick="showBOQ()">Generate BOQ →</button>
-<div id="boq" style="display:none">
-<div class="card"><h3>Bill of Quantities</h3><p class="small">Abuja • Updated Today</p>
-<div class="mrow"><b>Iron Rod 8mm</b><i>Length 12m</i><span>₦4,850</span></div>
-<div class="mrow"><b>Sharp Sand</b><i>20-tonne trip</i><span>₦180,000</span></div>
-<div class="mrow"><b>Plaster Sand</b><i>20-tonne trip</i><span>₦150,000</span></div>
-<div class="mrow"><b>Granite 3/4"</b><i>Tonne</i><span>₦34,000</span></div>
-<div class="mrow"><b>Laterite</b><i>Trip</i><span>₦100,000</span></div>
-<div class="mrow"><b>Aluminium Roofing 0.55mm</b><i>Sqm</i><span>₦7,000</span></div>
-<div class="mrow"><b>Stone Coated</b><i>Sqm</i><span>₦10,500</span></div>
-<div class="total"><span>Total Estimate</span><span>₦45,000,000</span></div>
-<button class="btn btn-dark">Download BOQ (PDF)</button>
-</div></div>
-<p class="small">XYDOT INTEGRATED LIMITED • BuildQuote</p>
+
+<header>
+<div class="logo">🏠 B<span>uild</span>Q<span>uote</span> 🧭</div>
+<div class="sub">GLOBAL ARCHITECTURAL ENGINE</div>
+<div class="curr">
+<button class="active" onclick="setCurr('NGN',this)">₦</button>
+<button onclick="setCurr('USD',this)">$</button>
+<button onclick="setCurr('GBP',this)">£</button>
 </div>
-<div class="bottom"><button class="b-off">🏠 Home</button><button class="b-on">↓ MARKET</button></div>
+</header>
+
+<!-- 1 WELCOME -->
+<section class="page active" id="p1">
+<h2>Welcome to BuildQuote</h2>
+<div class="card"><div class="icon">🏗️</div><p>Build. Plan. Quote.<br>Build with Confidence.</p></div>
+<button class="btn" onclick="go('p2')">Start Estimate →</button>
+<button class="btn" onclick="go('market')">🛒 Market Prices</button>
+</section>
+
+<!-- 2 SELECT -->
+<section class="page" id="p2">
+<h2>Step 1 of 5 - Select Building</h2>
+<div class="grid" id="types"></div>
+<button class="btn" onclick="go('p3')">Continue →</button>
+</section>
+
+<!-- 3 LAND -->
+<section class="page" id="p3">
+<h2>Step 2 of 5 - Land Details</h2>
+<label>Land Size (sqm)</label><input id="land" type="number" value="450">
+<label>Location</label>
+<select id="loc"><option value="1">Abuja</option><option value="1.2">Lagos</option><option value="0.9">Port Harcourt</option><option value="0.85">Other</option></select>
+<label>Soil Type</label>
+<select id="soil"><option value="1">Dry Land</option><option value="1.25">Swampy / Waterlogged</option><option value="1.1">Rocky</option></select>
+<button class="btn" onclick="go('p4')">Continue →</button>
+</section>
+
+<!-- 4 BUILDING -->
+<section class="page" id="p4">
+<h2>Step 3 of 5 - Building Details</h2>
+<label>Bedrooms</label><input id="bed" type="number" value="4">
+<label>Bathrooms</label><input id="bath" type="number" value="5">
+<label>Floors</label><input id="floors" type="number" value="1">
+<label>Floor Area (sqm)</label><input id="area" type="number" value="220">
+<button class="btn" onclick="go('p5')">Continue →</button>
+</section>
+
+<!-- 5 FINISHING -->
+<section class="page" id="p5">
+<h2>Step 4 of 5 - Finishing Level</h2>
+<div class="grid">
+<div class="opt sel" onclick="pick(this,'finish',1)">🧱<br><b>Standard</b></div>
+<div class="opt" onclick="pick(this,'finish',1.4)">✨<br><b>Premium</b></div>
+<div class="opt" onclick="pick(this,'finish',1.9)">👑<br><b>Luxury</b></div>
+<div class="opt" onclick="pick(this,'finish',0.8)">🏠<br><b>Basic</b></div>
+</div>
+<button class="btn" onclick="go('p6')">Generate Design →</button>
+</section>
+
+<!-- 6 DESIGN -->
+<section class="page" id="p6">
+<h2>Generate Design</h2>
+<div class="card" style="text-align:center"><div style="font-size:90px">🏡</div><p id="designText">Your design will appear here</p></div>
+<button class="btn" onclick="genDesign()">✨ Generate Design</button>
+<button class="btn" onclick="go('p7')">Continue →</button>
+</section>
+
+<!-- 7 ADDONS -->
+<section class="page" id="p7">
+<h2>Add-Ons and Utilities</h2>
+<div id="addons"></div>
+<button class="btn" onclick="calc();go('p8')">See Breakdown →</button>
+</section>
+
+<!-- 8 BREAKDOWN -->
+<section class="page" id="p8">
+<h2>Step 5 of 5 - Detailed Breakdown</h2>
+<div class="card" id="breakdown"></div>
+<button class="btn" onclick="go('p9')">Continue →</button>
+</section>
+
+<!-- 9 CLIENT -->
+<section class="page" id="p9">
+<h2>Client Details</h2>
+<label>Full Name</label><input id="cname" placeholder="Your name">
+<label>Phone / WhatsApp</label><input id="cphone" placeholder="080...">
+<label>Email</label><input id="cemail" placeholder="email@example.com">
+<label>Project Location</label><input id="cloc" placeholder="Abuja">
+<button class="btn btn2" onclick="sendWA()">Send Quote to WhatsApp</button>
+<button class="btn" onclick="window.print()">Download / Print PDF</button>
+</section>
+
+<!-- MARKET -->
+<section class="page" id="market">
+<h2>🛒 Market - Building Materials</h2>
+<input placeholder="🔍 Search materials..." oninput="renderMarket(this.value)">
+<div id="marketList"></div>
+<button class="btn" onclick="go('adminLogin')">Admin</button>
+</section>
+
+<!-- ADMIN LOGIN -->
+<section class="page" id="adminLogin">
+<h2 style="text-align:center">🔒 ADMIN LOGIN</h2>
+<label>Admin Password</label>
+<input id="adminPass" type="password" placeholder="••••••••">
+<button class="btn" onclick="login()">Open Admin</button>
+</section>
+
+<!-- ADMIN UPDATE -->
+<section class="page" id="admin">
+<h2>Update Market Prices</h2>
+<div id="adminList"></div>
+<button class="btn" onclick="savePrices()">Save Prices</button>
+</section>
+
+<section class="page" id="profile">
+<h2>👤 Profile</h2>
+<div class="card">BuildQuote User<br><br>BUILD • PLAN • QUOTE</div>
+<button class="btn" onclick="go('adminLogin')">Admin Login</button>
+</section>
+
+<footer>BUILD • PLAN • QUOTE<br>BUILD WITH CONFIDENCE</footer>
+
+<nav>
+<button onclick="go('p1',this)" class="active">🏠<br>Home</button>
+<button onclick="go('p2',this)">🧮<br>Estimate</button>
+<button onclick="go('market',this)">🛒<br>Market</button>
+<button onclick="go('profile',this)">👤<br>Profile</button>
+</nav>
+
 <script>
-function show(t,btn){document.querySelectorAll('.tabs button').forEach(b=>b.className='off');btn.className='on';document.getElementById('dTitle').innerText=t==='floor'?'Floor Plan':'3D Rendering';document.getElementById('dBig').innerHTML=t==='floor'?'Floor<br>Plan':'3D<br>Rendering';}
-function showBOQ(){document.getElementById('boq').style.display='block';window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});}
-</script></body></html>
+const ADMIN_PASSWORD="admin123";
+let curr="NGN", rate={NGN:1,USD:1/1550,GBP:1/1950}, sym={NGN:"₦",USD:"$",GBP:"£"};
+let selType={name:"4 Bedroom Duplex",price:185000}, finish=1, totalNGN=0;
+
+let types=[["🏠","Bungalow",150000],["🏡","Duplex",185000],["🏢","Block of Flats",165000],["🏬","Shops",140000],["🏨","Hotel",220000],["🏫","School",160000],["⛪","Church",155000],["🕌","Mosque",155000],["🏭","Warehouse",120000],["🏥","Hospital",210000],["🏦","Office",190000],["🍽️","Restaurant",175000],["🏊","With Pool House",200000],["🏘️","Terrace",170000],["🏙️","Penthouse",240000],["🏗️","Custom",180000]];
+
+let materials=JSON.parse(localStorage.getItem("bq_prices")||"null")||[
+{name:"Cement 50kg",price:13500,unit:"bag",icon:"🧱"},
+{name:"9 inch Block",price:1000,unit:"one",icon:"🧱"},
+{name:"Iron Rod 12mm",price:11500,unit:"length",icon:"🔩"},
+{name:"Aluminium Roofing",price:8100,unit:"sqm",icon:"🏠"},
+{name:"Sharp Sand",price:45000,unit:"trip",icon:"⏳"},
+{name:"Granite",price:65000,unit:"trip",icon:"🪨"},
+{name:"Tiles 60x60",price:9500,unit:"sqm",icon:"⬜"},
+{name:"Paint 20L",price:38000,unit:"bucket",icon:"🎨"}
+];
+
+let addonsData=[["☀️ Solar Power System",3500000],["💧 Borehole Water",2800000],["🔋 Inverter",1200000],["⚡ Generator",1800000],["📹 CCTV Security",850000],["🧱 Fence and Gate",2200000]];
+
+function money(n){return sym[curr]+Math.round(n*rate[curr]).toLocaleString()}
+function setCurr(c,el){curr=c;document.querySelectorAll(".curr button").forEach(b=>b.classList.remove("active"));el.classList.add("active");renderMarket();calc()}
+function go(id,el){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");if(el){document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));el.classList.add("active")}window.scrollTo(0,0)}
+function pick(el,key,val){el.parentNode.querySelectorAll(".opt").forEach(o=>o.classList.remove("sel"));el.classList.add("sel");if(key=="finish")finish=val}
+
+document.getElementById("types").innerHTML=types.map((t,i)=>`<div class="opt ${i==1?'sel':''}" onclick="selType={name:'${t[1]}',price:${t[2]}};pick(this,'type',0)"><div class="icon">${t[0]}</div><b>${t[1]}</b></div>`).join("");
+document.getElementById("addons").innerHTML=addonsData.map((a,i)=>`<div class="card"><label><input type="checkbox" class="addon" value="${a[1]}" style="width:auto"> ${a[0]}</label><div>${money(a[1])}</div></div>`).join("");
+
+function genDesign(){document.getElementById("designText").innerHTML=`<b>${selType.name}</b><br>${bed.value} Bedrooms • ${bath.value} Bathrooms • ${floors.value} Floor(s)<br>${area.value} sqm on ${land.value} sqm land`}
+function calc(){
+ let base=selType.price* (+area.value) * finish * (+loc.value) * (+soil.value) * (+floors.value);
+ let foundation=base*0.18, block=base*0.25, roofing=base*0.15, finishing=base*0.42;
+ let addons=[...document.querySelectorAll(".addon:checked")].reduce((s,x)=>s+ +x.value,0);
+ let prof=base*0.07, labour=base*0.12;
+ totalNGN=base+addons+prof+labour;
+ breakdown.innerHTML=`
+ <div class="row"><span>🏗️ Foundation</span><b>${money(foundation)}</b></div>
+ <div class="row"><span>🧱 Blockwork</span><b>${money(block)}</b></div>
+ <div class="row"><span>🏠 Roofing</span><b>${money(roofing)}</b></div>
+ <div class="row"><span>✨ Finishing</span><b>${money(finishing)}</b></div>
+ <div class="row"><span>➕ Add-Ons</span><b>${money(addons)}</b></div>
+ <div class="row"><span>👔 Professional Fees</span><b>${money(prof)}</b></div>
+ <div class="row"><span>👷 Workmen Labour</span><b>${money(labour)}</b></div>
+ <div class="row total"><span>Total Estimate</span><span>${money(totalNGN)}</span></div>`;
+}
+function renderMarket(q=""){
+ marketList.innerHTML=materials.filter(m=>m.name.toLowerCase().includes(q.toLowerCase())).map(m=>`<div class="card"><div class="row"><span>${m.icon} <b>${m.name}</b><br><small>per ${m.unit}</small></span><b style="color:#f5d67b">${money(m.price)}</b></div></div>`).join("");
+}
+function login(){if(adminPass.value===ADMIN_PASSWORD){go('admin');renderAdmin()}else alert("Wrong password")}
+function renderAdmin(){adminList.innerHTML=materials.map((m,i)=>`<label>${m.icon} ${m.name} (₦)</label><input type="number" id="price${i}" value="${m.price}">`).join("")}
+function savePrices(){materials.forEach((m,i)=>m.price=+document.getElementById("price"+i).value);localStorage.setItem("bq_prices",JSON.stringify(materials));renderMarket();alert("Prices saved!");go('market')}
+function sendWA(){calc();let msg=`Hello BuildQuote,%0AName: ${cname.value}%0APhone: ${cphone.value}%0AProject: ${selType.name}%0ALocation: ${cloc.value}%0ATotal Estimate: ${money(totalNGN)}`;window.open("https://wa.me/?text="+msg)}
+renderMarket();calc();
+</script>
+</body>
+</html>
